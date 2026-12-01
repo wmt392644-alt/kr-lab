@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 无头浏览器截图用的临时 profile
+.edge-profile/
+
+# 运行时生成的中间文件（可重新生成）
+outputs/cases_raw.json
+outputs/_report_text.txt
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
