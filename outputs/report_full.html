@@ -1,0 +1,55 @@
+<!doctype html><html lang='zh-CN'><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>知识表达与推理实验报告 · 疾病诊断</title>
+<style>
+    body{font:15px/1.75 "Microsoft YaHei",system-ui;max-width:1080px;margin:24px auto;
+         padding:0 20px;color:#1a202c;background:#fff}
+    h1{font-size:26px;border-left:6px solid #2b6cb0;padding-left:12px}
+    h2{margin-top:34px;border-bottom:2px solid #e2e8f0;padding-bottom:6px}
+    h3{margin-top:22px;color:#2b6cb0}
+    table.tbl{border-collapse:collapse;margin:10px 0 18px;font-size:13px}
+    table.tbl th,table.tbl td{border:1px solid #cbd5e0;padding:5px 9px;text-align:left}
+    table.tbl th{background:#edf2fa}
+    img{max-width:100%;border:1px solid #e2e8f0;border-radius:8px;margin:10px 0}
+    .notice{background:#fff5f5;border:1px solid #feb2b2;color:#9b2c2c;
+            padding:10px 14px;border-radius:8px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    code{background:#f1f5f9;padding:1px 5px;border-radius:4px}
+    .muted{color:#718096;font-size:13px}
+    details{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 14px;margin:10px 0}
+    </style>
+<h1>知识表达与推理实验报告 · 疾病诊断系统</h1>
+<p class='notice'>本系统仅用于教学，不构成任何形式的医疗建议或临床决策依据。</p>
+<p class='muted'>路线：A 贝叶斯网络（主）+ B 决策树（对照）。数据：DDXPlus 课程教学子集（4000 训练 / 1000 测试，5 类疾病，16 个二元证据 + 年龄 + 性别）。算法本体只用 Python 标准库。</p>
+<h2 id='full'>7. 两个病例的完整推理过程</h2>
+<p>为了展示变量消元的逐步过程，下面两例都把其中一部分证据设为「未观测」（模拟实际诊断里没做的检查），这样才有隐藏变量可消；同时给出完整证据下的后验作对照。</p>
+<h3>病例 test-156（典型，真值：上呼吸道感染）</h3>
+<p><b>观测到的阳性证据：</b>鼻塞/流涕、咽痛、肌肉酸痛、二手烟、接触史；<b>设为未观测：</b>咳嗽、咳痰、呼吸困难、寒战、多汗。18–39，男。</p>
+<table class='tbl'><thead><tr><th>疾病类别</th><th>后验（部分证据）</th><th>后验（完整证据，对照）</th></tr></thead><tbody>
+<tr><td>上呼吸道感染</td><td>100.00%</td><td>100.00%</td></tr>
+<tr><td>流感</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><td>肺炎</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><td>支气管炎</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><td>过敏性鼻窦炎</td><td>0.00%</td><td>0.00%</td></tr>
+</tbody></table>
+<p><b>变量消元逐步记录</b>（每一步：消掉哪个变量、乘了哪些因子、产生多少行）：</p>
+<table class="tbl"><thead><tr><th>消元变量</th><th>相乘的因子（作用域）</th><th>乘积行数</th><th>结果行数</th></tr></thead><tbody><tr><td>E_201</td><td>(Disease,E_201)</td><td>10</td><td>5</td></tr><tr><td>E_77</td><td>(Disease,E_77)</td><td>10</td><td>5</td></tr><tr><td>E_66</td><td>(Disease,E_66)</td><td>10</td><td>5</td></tr><tr><td>E_94</td><td>(Disease,E_94)</td><td>10</td><td>5</td></tr><tr><td>E_50</td><td>(Disease,E_50)</td><td>10</td><td>5</td></tr></tbody></table>
+<p><b>决策树判定路径（完整证据）：</b></p>
+<table class="tbl"><thead><tr><th>判定特征</th><th>取值</th><th>是否回退</th></tr></thead><tbody><tr><td>E_123</td><td>0</td><td>否</td></tr><tr><td>E_88</td><td>0</td><td>否</td></tr><tr><td>E_97</td><td>1</td><td>否</td></tr><tr><td>E_94</td><td>0</td><td>否</td></tr><tr><td>E_214</td><td>0</td><td>否</td></tr><tr><td>E_219</td><td>0</td><td>否</td></tr><tr><td>E_161</td><td>0</td><td>否</td></tr><tr><td>E_41</td><td>1</td><td>否</td></tr></tbody></table>
+<p>决策树预测：上呼吸道感染，叶子置信度 100.0%（训练频率）。</p>
+<h3>病例 test-779（混淆，真值：支气管炎）</h3>
+<p><b>观测到的阳性证据：</b>咳嗽、咳痰、夜间加重；<b>设为未观测：</b>呼吸困难、寒战、多汗、肌肉酸痛、食欲下降、乏力。40–64，男。</p>
+<table class='tbl'><thead><tr><th>疾病类别</th><th>后验（部分证据）</th><th>后验（完整证据，对照）</th></tr></thead><tbody>
+<tr><td>肺炎</td><td>86.15%</td><td>17.02%</td></tr>
+<tr><td>支气管炎</td><td>13.85%</td><td>82.98%</td></tr>
+<tr><td>上呼吸道感染</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><td>过敏性鼻窦炎</td><td>0.00%</td><td>0.00%</td></tr>
+<tr><td>流感</td><td>0.00%</td><td>0.00%</td></tr>
+</tbody></table>
+<p><b>变量消元逐步记录</b>（每一步：消掉哪个变量、乘了哪些因子、产生多少行）：</p>
+<table class="tbl"><thead><tr><th>消元变量</th><th>相乘的因子（作用域）</th><th>乘积行数</th><th>结果行数</th></tr></thead><tbody><tr><td>E_66</td><td>(Disease,E_66)</td><td>10</td><td>5</td></tr><tr><td>E_94</td><td>(Disease,E_94)</td><td>10</td><td>5</td></tr><tr><td>E_50</td><td>(Disease,E_50)</td><td>10</td><td>5</td></tr><tr><td>E_144</td><td>(Disease,E_144)</td><td>10</td><td>5</td></tr><tr><td>E_161</td><td>(Disease,E_161)</td><td>10</td><td>5</td></tr><tr><td>E_88</td><td>(Disease,E_88)</td><td>10</td><td>5</td></tr></tbody></table>
+<p><b>决策树判定路径（完整证据）：</b></p>
+<table class="tbl"><thead><tr><th>判定特征</th><th>取值</th><th>是否回退</th></tr></thead><tbody><tr><td>E_123</td><td>0</td><td>否</td></tr><tr><td>E_88</td><td>0</td><td>否</td></tr><tr><td>E_97</td><td>0</td><td>否</td></tr><tr><td>E_144</td><td>0</td><td>否</td></tr><tr><td>E_79</td><td>0</td><td>否</td></tr><tr><td>E_77</td><td>1</td><td>否</td></tr><tr><td>E_222</td><td>0</td><td>否</td></tr><tr><td>E_214</td><td>0</td><td>否</td></tr></tbody></table>
+<p>决策树预测：肺炎，叶子置信度 45.0%（训练频率）。</p>
+
+</body></html>
