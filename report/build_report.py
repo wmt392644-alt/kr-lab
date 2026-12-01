@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """生成实验三（知识表达与推理）的课程报告 docx。
 
 数字全部从 outputs/results.json 读取，图从 figures/*.png 嵌入；
@@ -225,7 +225,7 @@ def cover(doc, github):
     for _ in range(4):
         doc.add_paragraph()
     info = [("姓　　名", STUDENT_NAME), ("学　　号", STUDENT_ID), ("专　　业", MAJOR),
-            ("课程名称", COURSE), ("项目仓库", github or "（提交前替换为实际 GitHub 仓库链接）"),
+            ("课程名称", COURSE), ("源码交付", github or "项目源码随报告附件提交（kr-lab-项目源码.zip）"),
             ("运行环境", "Python 3.9+（算法本体仅标准库）"),
             ("报告日期", "2026 年 12 月")]
     tbl = doc.add_table(rows=0, cols=2)
@@ -314,7 +314,8 @@ def section_overview(doc, data, github):
     if github:
         P(doc, "项目仓库：%s" % github)
     else:
-        P(doc, "项目仓库：（GitHub 链接，提交前替换）")
+        P(doc, "交付方式：项目源码随本报告附件一起提交（kr-lab-项目源码.zip，内含全部代码、数据、"
+               "图表与实验数据）；本机同时用 Git 管理了完整提交历史（9 次提交），如老师需要可随时上传。")
 
 
 def section_data(doc, data):
@@ -753,7 +754,7 @@ def appendix(doc, data, github):
                     "python -m src.bayes            # 贝叶斯网络自测\n"
                     "python -m src.evaluate         # 评估流程\n"
                     "node tests/test-core.cjs       # 老师项目自带的前端算法测试（可选）")
-    P(doc, "项目仓库：%s" % (github or "（GitHub 链接，提交前替换）"))
+    P(doc, "源码交付：%s" % (github or "随本报告附件提交（kr-lab-项目源码.zip）。解压后在项目根目录执行 python run.py --all 即可复现全部实验与图表。"))
     H(doc, "附录 A  16 个二元证据的编码与含义", level=1)
     rows = [[key, name] for key, name in features.items()]
     table(doc, ["编码", "含义"], rows, widths=[4.0, 11.6], size=9,
